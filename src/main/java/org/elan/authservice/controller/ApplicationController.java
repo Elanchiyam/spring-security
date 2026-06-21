@@ -1,16 +1,20 @@
 package org.elan.authservice.controller;
 
+import org.elan.authservice.entity.UserInfo;
+import org.elan.authservice.service.UserService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
 @RequestMapping("rest")
 public class ApplicationController {
+
+    @Autowired
+    private UserService userService;
+
     @GetMapping("/welcome/getMessage")
     public String greeting() {
         return "Welcome to my page";
@@ -31,5 +35,10 @@ public class ApplicationController {
     @PreAuthorize("hasAuthority('ROLE_USER')")
     public String getProduct(@PathVariable String id) {
         return "Table";
+    }
+
+    @PostMapping("/new")
+    public String addNewUser(@RequestBody UserInfo userInfo){
+        return userService.addUser(userInfo);
     }
 }
